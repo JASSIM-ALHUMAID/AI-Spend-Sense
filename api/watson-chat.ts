@@ -55,9 +55,11 @@ export default async function handler(req: any, res: any) {
     });
   }
 
-  const apiKey = process.env.AGENT_API_KEY;
-  const instanceUrl = process.env.AGENT_API_URL;
-  const agentId = process.env.AGENT_ID;
+  // Trim to defend against stray whitespace / CRLF (\r) in .env values on Windows,
+  // which otherwise corrupts the IAM request and the target URL.
+  const apiKey = process.env.AGENT_API_KEY?.trim();
+  const instanceUrl = process.env.AGENT_API_URL?.trim();
+  const agentId = process.env.AGENT_ID?.trim();
 
   if (!apiKey || !instanceUrl || !agentId) {
     console.error('Missing Watson config. AGENT_API_KEY:', !!apiKey, 'AGENT_API_URL:', !!instanceUrl, 'AGENT_ID:', !!agentId);
